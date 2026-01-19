@@ -1,0 +1,22 @@
+[Unit]
+Description=Gunicorn instance for Batch Data Accumulator API
+After=network.target
+
+[Service]
+# Security: Run as the unprivileged user
+User=apiuser
+Group=65534 
+
+# Define the working directory in the standard web path
+WorkingDirectory=/var/www/get
+
+# Execution command (Replace the path to your venv/bin/gunicorn)
+# Gunicorn binds to 0.0.0.0:5002 and runs the 'app' instance from 'batch_api.py'
+ExecStart=/var/www/get/venv/bin/gunicorn --workers 2 --bind 0.0.0.0:5002 batch_api:app
+
+# Restart configuration for robustness
+Restart=always
+RestartSec=5s
+
+[Install]
+WantedBy=multi-user.target

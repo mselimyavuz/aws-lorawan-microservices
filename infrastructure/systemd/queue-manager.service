@@ -1,0 +1,25 @@
+[Unit]
+Description=Gunicorn instance for Flask Queue Manager
+After=network.target
+
+[Service]
+# Security: Run as the dedicated, unprivileged user
+User=apiuser
+# Specify the GID 65534 for security consistency
+Group=65534 
+
+# Define the working directory for the application
+WorkingDirectory=/var/www/api
+
+# Load the environment variables from your .env file
+EnvironmentFile=/var/www/api/.env
+
+# Gunicorn execution command
+# Ensure the path to your virtual environment's Gunicorn binary is correct
+ExecStart=/var/www/api/venv/bin/gunicorn --workers 3 --bind 0.0.0.0:5001 queue_manager:app
+
+# Restart configuration for robustness
+Restart=always
+
+[Install]
+WantedBy=multi-user.target

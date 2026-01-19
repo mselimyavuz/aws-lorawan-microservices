@@ -1,0 +1,63 @@
+# /etc/nginx/sites-available/api
+
+server {
+    server_name api.domain.com; # Use your public EC2 IP or domain name
+    root /var/www/api;
+    # Root location to proxy requests to the Flask app
+    location / {
+        # Pass the request to the Flask application running on port 5001
+        proxy_pass http://127.0.0.1:5001;
+        
+        # Standard proxy headers
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+
+    location /accumulate {
+        # CRITICAL SECURITY STEP: Allow ONLY the trusted DB Listener IP
+        allow 172.31.41.215;
+        deny all;          # Deny all other IP addresses (including public ones)
+
+        # Proxy to the Flask/Gunicorn service
+        proxy_pass http://127.0.0.1:5002/accumulate;
+
+        # Standard proxy headers...
+        proxy_set_header Host $host;
+        # ...
+    }
+
+    location /get {
+        # Allow all IPs (public access)
+        allow all;
+
+        # Proxy to the Flask/Gunicorn service
+        proxy_pass http://127.0.0.1:5002/export;
+
+        # Prevent caching for dynamic data
+        add_header Cache-Control "no-store, no-cache, must-revalidate, proxy-revalidate, max-age=0";
+        # ... (standard proxy headers) ...
+    }
+
+    listen 443 ssl; # managed by Certbot
+    ssl_certificate /etc/letsencrypt/live/api.domain.com/fullchain.pem; # managed by Certbot
+    ssl_certificate_key /etc/letsencrypt/live/api.domain.com/privkey.pem; # managed by Certbot
+    include /etc/letsencrypt/options-ssl-nginx.conf; # managed by Certbot
+    ssl_dhparam /etc/letsencrypt/ssl-dhparams.pem; # managed by Certbot
+
+}
+
+
+server {
+    if ($host = api.domain.com) {
+        return 301 https://$host$request_uri;
+    } # managed by Certbot
+
+
+    listen 80;
+    server_name api.domain.com;
+    return 404; # managed by Certbot
+
+
+}

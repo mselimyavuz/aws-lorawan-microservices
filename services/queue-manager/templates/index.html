@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Latest Sensor Uplink Data</title>
+    <meta http-equiv="refresh" content="5"> <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 20px; background-color: #f4f7f6; }
+        .container { max-width: 900px; margin: auto; background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.05); }
+        h1 { color: #2c3e50; border-bottom: 2px solid #3498db; padding-bottom: 10px; }
+        pre { background: #ecf0f1; padding: 15px; border-radius: 4px; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word; font-size: 0.9em; }
+        .metadata { margin-bottom: 20px; padding: 15px; background-color: #e8f6fa; border: 1px solid #3498db; border-radius: 4px; }
+        .metadata strong { color: #2980b9; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Latest IoT Uplink Data</h1>
+        <p>This page automatically refreshes every 5 seconds.</p>
+	<p>Current sensor data in queue: {{ count.count }}</p>
+        <div class="metadata">
+            <h2>Device Information</h2>
+            <p><strong>Device ID (Label):</strong> {{ payload.dev_id }}</p>
+            <p><strong>Device EUI:</strong> {{ payload.dev_eui }}</p>
+            <p><strong>Frame Counter (F_CNT):</strong> {{ payload.f_cnt }}</p>
+            <p><strong>Received At (UTC):</strong> {{ payload.received_at }}</p>
+        </div>
+
+        <h2>Sensor Readings</h2>
+        <pre>{{ payload.sensors | tojson(indent=4) }}</pre>
+
+    </div>
+</body>
+</html>

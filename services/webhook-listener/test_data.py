@@ -1,0 +1,11 @@
+import ingest
+import json
+
+test_data = {'end_device_ids': {'device_id': 'fg-166', 'application_ids': {'application_id': 'hillside24'}, 'dev_eui': '2B4D6F073C3F6D72', 'dev_addr': '3C3F6D72'}, 'correlation_ids': ['gs:uplink:01K9ENQ8SH4B791WKC82P3R2F5'], 'received_at': '2025-11-07T08:07:58.208385709Z', 'uplink_message': {'f_port': 2, 'f_cnt': 174994, 'frm_payload': 'BAJ0BQgN7foMmsoOFBEeZhwBaKoYADMAJAWgEyD///9A7/fzQBJ22UAXyPXoAKOE', 'decoded_payload': {'ang_1_act': -105.0637, 'ang_2_act': 121.0073, 'ang_3_act': 155.8773, 'bat_act': 4.186, 'co2_act': 923.3, 'en1_act': 16777215, 'en2_act': 368659, 'event': 'telemetry', 'iaq_act': 112.1894, 'pre_act': 1014.427, 'rhm_act': 91.289, 'tmp_act': 16.0773, 'voc_act': 1.3056}, 'rx_metadata': [{'gateway_ids': {'gateway_id': 'forestguard015', 'eui': '58A0CBFFFE80523B'}, 'time': '2025-11-07T08:07:57.907769918Z', 'timestamp': 2127870924, 'rssi': -114, 'channel_rssi': -114, 'snr': 1, 'uplink_token': 'ChwKGgoOZm9yZXN0Z3VhcmQwMTUSCFigy//+gFI7EMz30vYHGgoI3tG2yAYQmpNbIOCp9vf2kw4=', 'received_at': '2025-11-07T08:07:57.953388112Z'}, {'gateway_ids': {'gateway_id': 'forestguard016', 'eui': '58A0CBFFFE805329'}, 'time': '2025-11-07T08:07:57.852713108Z', 'timestamp': 3804302260, 'rssi': -100, 'channel_rssi': -100, 'snr': 8, 'uplink_token': 'ChwKGgoOZm9yZXN0Z3VhcmQwMTYSCFigy//+gFMpELSXhJYOGgoI3tG2yAYQl/dkIKDu1pDcygw=', 'received_at': '2025-11-07T08:07:57.952752994Z'}, {'gateway_ids': {'gateway_id': 'forestguard017', 'eui': '58A0CBFFFE80535A'}, 'time': '2025-11-07T08:07:57.866501092Z', 'timestamp': 757860092, 'rssi': -115, 'channel_rssi': -115, 'snr': -10, 'uplink_token': 'ChwKGgoOZm9yZXN0Z3VhcmQwMTcSCFigy//+gFNaEPyNsOkCGgsI3tG2yAYQt5HoBSDgkO2fhxY=', 'received_at': '2025-11-07T08:07:57.945941104Z'}], 'settings': {'data_rate': {'lora': {'bandwidth': 125000, 'spreading_factor': 9, 'coding_rate': '4/5'}}, 'frequency': '867500000', 'timestamp': 2127870924, 'time': '2025-11-07T08:07:57.907769918Z'}, 'received_at': '2025-11-07T08:07:58.002115951Z', 'consumed_airtime': '0.369664s', 'network_ids': {'net_id': '000013', 'ns_id': 'EC656E0000000181', 'tenant_id': 'ttn', 'cluster_id': 'eu1', 'cluster_address': 'eu1.cloud.thethings.network'}}}
+
+print(json.dumps(test_data, indent=4))
+
+print(json.dumps(test_data.get('uplink_message'), indent=4))
+
+print(ingest.process_data_entry(test_data))
+

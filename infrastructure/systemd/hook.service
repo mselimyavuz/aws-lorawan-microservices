@@ -1,0 +1,25 @@
+[Unit]
+Description=Gunicorn Hook
+After=network.target
+
+[Service]
+User=admin
+Group=www-data
+WorkingDirectory=/var/www/html/hook
+RuntimeDirectory=hook_sockets
+RuntimeDirectoryMode=755
+# Environment=
+# If you need to set Flask environment variables, use:
+# Environment="FLASK_ENV=production"
+ExecStart=/var/www/html/hook/venv/bin/gunicorn \
+          --workers 3 \
+          --bind unix:/run/hook_sockets/hook.sock \
+          __init__:app
+# The format above is: (python_module):(app_instance_variable)
+
+Restart=on-failure
+# Security best practices
+# PrivateTmp=true # Use if you don't need access to /tmp
+
+[Install]
+WantedBy=multi-user.target
